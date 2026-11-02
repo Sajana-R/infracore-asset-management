@@ -39,7 +39,8 @@ jobs:
         with:
           node-version: 20
           cache: npm
-          cache-dependency-path: api/package-lock.json
+          cache-dependency-path: backend/package-lock.json   # මෙන්න මෙතැන working-directory එකට ανάλογව backend/ කියලා හැදිලා තියෙනවා
+
       - run: npm ci
       - run: npm run lint
       - run: npm test
