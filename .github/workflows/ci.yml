@@ -52,4 +52,5 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Build API image
-        run: docker build --target production -t infracore-api ./backend
+        working-directory: backend   # මෙන්න මෙතැන working-directory එක backend ලෙස දෙන්න
+        run: docker build --target production -t infracore-api .   # අග ඇති ./backend වෙනුවට . දෙන්න
