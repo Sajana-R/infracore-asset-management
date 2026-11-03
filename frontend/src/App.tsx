@@ -1,5 +1,8 @@
 
 import { useState } from 'react';
+import Assets from './pages/Assets.tsx';
+import QRScanner from './pages/QRScanner.tsx';
+import Bookings from './pages/Bookings.tsx';
 
 import {
   Box,
@@ -83,9 +86,8 @@ function App() {
 
           <Typography
             variant="h5"
-            fontWeight="bold"
             color="primary"
-            sx={{ mb: 1 }}
+            sx={{ fontWeight: 'bold', mb: 1 }}
           >
             INFRACORE
           </Typography>
@@ -147,7 +149,7 @@ function App() {
         <Box sx={{ flexGrow: 1, minWidth: 0, p: { xs: 2, md: 4 } }}>
 
           {/* HEADER */}
-          <Typography variant="h4" fontWeight="bold">
+          <Typography variant="h4" sx={{ fontWeight: 'bold' }}>
             {activePage}
           </Typography>
 
@@ -155,79 +157,76 @@ function App() {
             Welcome to Infracore Asset Management System
           </Typography>
 
-          {activePage === 'Dashboard' ? (
-            <>
-              <Typography variant="h5" fontWeight="bold" sx={{ mb: 2 }}>
-                Dashboard Overview
-              </Typography>
+          
+{activePage === 'Dashboard' ? (
+  <>
+    <Typography variant="h5" sx={{ fontWeight: 'bold', mb: 2 }}>
+      Dashboard Overview
+    </Typography>
 
-              {/* STATISTICS CARDS */}
-              <Box
-                sx={{
-                  display: 'grid',
-                  gridTemplateColumns:
-                    'repeat(auto-fit, minmax(180px, 1fr))',
-                  gap: 2,
-                  mb: 4,
-                }}
-              >
-                {statistics.map((stat) => (
-                  <Paper
-                    key={stat.title}
-                    elevation={0}
-                    sx={{
-                      padding: 3,
-                      borderRadius: 3,
-                      border: '1px solid #E5E7EB',
-                    }}
-                  >
-                    <Typography color="text.secondary">
-                      {stat.title}
-                    </Typography>
+    {/* STATISTICS CARDS */}
+    <Box
+      sx={{
+        display: 'grid',
+        gridTemplateColumns:
+          'repeat(auto-fit, minmax(180px, 1fr))',
+        gap: 2,
+        mb: 4,
+      }}
+    >
+      {statistics.map((stat) => (
+        <Paper
+          key={stat.title}
+          elevation={0}
+          sx={{
+            padding: 3,
+            borderRadius: 3,
+            border: '1px solid #E5E7EB',
+          }}
+        >
+          <Typography color="text.secondary">
+            {stat.title}
+          </Typography>
 
-                    <Typography
-                      variant="h4"
-                      fontWeight="bold"
-                      sx={{ mt: 2 }}
-                    >
-                      {stat.value}
-                    </Typography>
-                  </Paper>
-                ))}
-              </Box>
+          <Typography
+            variant="h4"
+            sx={{ fontWeight: 'bold', mt: 2 }}
+          >
+            {stat.value}
+          </Typography>
+        </Paper>
+      ))}
+    </Box>
 
-              <Paper
-                elevation={0}
-                sx={{
-                  padding: 3,
-                  borderRadius: 3,
-                  border: '1px solid #E5E7EB',
-                }}
-              >
-                <Typography variant="h6" fontWeight="bold">
-                  Recent Activities
-                </Typography>
+    {/* RECENT ACTIVITIES */}
+    <Paper
+      elevation={0}
+      sx={{
+        padding: 3,
+        borderRadius: 3,
+        border: '1px solid #E5E7EB',
+      }}
+    >
+      <Typography variant="h6" sx={{ fontWeight: 'bold' }}>
+        Recent Activities
+      </Typography>
 
-                <Typography color="text.secondary" sx={{ mt: 2 }}>
-                  Your recent asset activities will appear here.
-                </Typography>
-              </Paper>
-            </>
-          ) : (
-            <Paper
-              elevation={0}
-              sx={{ padding: 3, borderRadius: 3 }}
-            >
-              <Typography variant="h6">
-                {activePage}
-              </Typography>
-
-              <Typography color="text.secondary" sx={{ mt: 1 }}>
-                This section will be developed next.
-              </Typography>
-            </Paper>
-          )}
-
+      <Typography color="text.secondary" sx={{ mt: 2 }}>
+        Your recent asset activities will appear here.
+      </Typography>
+    </Paper>
+  </>
+) : activePage === 'Assets' ? (
+  <Assets />
+) : activePage === 'QR Scanner' ? (
+  <QRScanner />
+) : activePage === 'Bookings' ? (
+  <Bookings />
+) : (
+  <Paper>
+    This section will be developed next...
+  </Paper>
+)}
         </Box>
       </Box>
     </ThemeProvider>
