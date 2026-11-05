@@ -1,0 +1,23 @@
+# Development database only (Member 3 owns the full-stack Docker Compose / CI).
+#   docker compose -f docker-compose.dev.yml up -d
+# Requires PostgreSQL 15+ (the schema uses ON DELETE SET NULL (column) and btree_gist).
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: infracore-db
+    environment:
+      POSTGRES_USER: infracore_owner        # owner/admin: used ONLY by `npm run migrate`
+      POSTGRES_PASSWORD: owner_pw           # dev only - change for any shared environment
+      POSTGRES_DB: infracore
+    ports:
+      - "5432:5432"
+    volumes:
+      - infracore-pgdata:/var/lib/postgresql/data
+      - ./docker/initdb:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U infracore_owner -d infracore"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+volumes:
+  infracore-pgdata:
