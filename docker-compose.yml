@@ -36,7 +36,10 @@ services:
     restart: unless-stopped
     env_file: .env
     environment:
-      DATABASE_URL: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}
+      # The API must connect as the restricted role (Row-Level Security is enforced for it).
+      DATABASE_URL: postgresql://infracore_app:${APP_DB_PASSWORD}@postgres:5432/${POSTGRES_DB}
+      # Admin connection, used only by the migration step that runs before the API starts.
+      MIGRATION_DATABASE_URL: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}
       REDIS_URL: redis://redis:6379
     ports:
       - "3000:3000"
